@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+<title>Palestras</title>
+<style>
+:root {
+ --primary: #132f4c;
+ --primary-light: #e2e8f0;
+ --accent: #2e7d32;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --text-muted: #64748b;
+ --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+ margin: 0 !important;
+ padding: 0 !important;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ background: var(--bg);
+ color: var(--text);
+ width: 100vw;
+ height: 100dvh;
+ overflow: hidden;
+}
+
+.app-wrapper {
+ width: 100% !important;
+ max-width: 100% !important;
+ height: 100%;
+ margin: 0 !important;
+ display: flex;
+ flex-direction: column;
+ padding: 8px 12px;
+ overflow-y: auto;
+}
+
+.page { display: none; flex: 1; flex-direction: column; }
+.page.active { display: flex; }
+
+header {
+ background: var(--primary);
+ color: white;
+ padding: 12px 16px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+ border-radius: 8px;
+ margin-bottom: 8px;
+ flex-shrink: 0;
+ width: 100%;
+ font-size: 18px;
+ font-weight: 600;
+}
+.header-titulo { display: flex; align-items: center; gap: 8px; }
+.header-acoes { display: flex; align-items: center; gap: 8px; }
+.header-menu-icon { font-size: 20px; cursor: pointer; padding: 2px; }
+
+.card {
+ background: var(--card-bg);
+ border-radius: 8px;
+ padding: 12px 14px;
+ margin-bottom: 8px;
+ box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+ border: 1px solid var(--border);
+ flex-shrink: 0;
+ width: 100%;
+}
+
+.cards-resumo {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 8px;
+ margin-bottom: 8px;
+ flex-shrink: 0;
+}
+.resumo { display: flex; align-items: center; gap: 10px; margin-bottom: 0 !important; min-width: 0; padding: 10px; }
+.resumo-icone { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; display: grid; place-items: center; background: #f1f5f9; font-size: 18px; }
+.resumo-conteudo { min-width: 0; }
+.resumo-numero { font-size: 20px; font-weight: 700; color: var(--primary); line-height: 1.1; }
+.resumo-texto { font-size: 14px; font-weight: 600; color: var(--primary); line-height: 1.2; overflow-wrap: anywhere; }
+.resumo-label { font-size: 11px; margin-top: 2px; color: var(--text-muted); }
+
+.menu-botoes {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 8px;
+ flex-shrink: 0;
+ width: 100%;
+}
+.home-menu-button { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--primary); text-align: left; cursor: pointer; transition: background 0.2s; }
+.home-menu-button:hover { background: #f8fafc; }
+.home-menu-icone { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 50%; background: #f1f5f9; font-size: 18px; }
+.home-menu-copy { flex: 1; min-width: 0; }
+.home-menu-copy strong { display: block; font-size: 14px; line-height: 1.2; color: var(--primary); }
+.home-menu-copy small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 11px; line-height: 1.2; }
+.home-menu-seta { color: var(--text-muted); font-size: 18px; }
+.home-congregacao-card { margin: 0 0 8px; }
+.home-acesso-titulo { margin: 12px 4px 6px; font-size: 16px; font-weight: 600; color: var(--primary); }
+.mobile-nav { display: none; }
+
+.btn-principal, .btn-secundario, .btn-sucesso, .btn-perigo {
+ border: none;
+ border-radius: 6px;
+ padding: 8px 12px;
+ font-size: 13px;
+ font-weight: 600;
+ cursor: pointer;
+}
+.btn-principal { background: var(--primary); color: white; }
+.btn-secundario { background: #64748b; color: white; }
+.btn-sucesso { background: var(--accent); color: white; }
+.btn-perigo { background: #dc2626; color: white; }
+.btn-whatsapp { background: #25d366; color: white; border: none; border-radius: 6px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn-link { background: #f1f5f9; color: var(--text); padding: 4px 8px; font-size: 12px; text-decoration: none; border-radius: 4px; display: inline-block; border: 1px solid var(--border); }
+button:active { transform: scale(0.98); }
+
+h2, h3 { color: var(--primary); margin-top: 0; font-size: 16px; }
+input, select, textarea {
+ width: 100%;
+ padding: 8px 10px;
+ font-size: 13px !important;
+ border: 1px solid var(--border);
+ border-radius: 6px;
+ background: white;
+ color: var(--text);
+}
+
+.campo-pesquisa { display: flex; gap: 8px; flex-wrap: wrap; }
+.campo-pesquisa input, .campo-pesquisa select { flex: 1; min-width: 140px; }
+
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.form-campo { display: flex; flex-direction: column; gap: 4px; }
+.form-campo-completo { grid-column: 1 / -1; }
+.form-campo label { font-weight: 600; color: var(--text-muted); font-size: 11px; }
+.acoes-formulario { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+.mensagem, .loading { text-align: center; color: var(--text-muted); padding: 15px 10px; font-size: 13px; }
+.chip { display: inline-block; background: #f1f5f9; color: var(--primary); padding: 3px 8px; border-radius: 12px; margin: 2px 2px 2px 0; font-size: 11px; font-weight: 600; border: 1px solid var(--border); }
+
+.badge-situacao {
+ display: inline-block;
+ padding: 2px 8px;
+ border-radius: 10px;
+ font-size: 11px;
+ font-weight: 600;
+ color: white;
+}
+.badge-atualizado { background-color: var(--accent); }
+.badge-descontinuado { background-color: #dc2626; }
+.badge-local { background-color: #475569; }
+
+.troca-orador { background: #f8fafc; border-radius: 6px; padding: 10px; margin-top: 8px; border: 1px solid var(--border); }
+.troca-orador-titulo { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+.troca-tema-item { display: flex; align-items: flex-start; gap: 8px; background: white; border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin-top: 6px; }
+.troca-tema-item input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 2px; }
+.troca-tema-info { flex: 1; min-width: 0; }
+.troca-tema-nome { font-weight: 600; font-size: 13px; }
+.troca-tema-data { color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+.troca-acoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.local-orador-slot { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(90px, 120px) minmax(140px, 2fr) auto; gap: 8px; align-items: end; }
+
+.item-mes-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin-bottom: 8px; }
+.item-mes-topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.item-mes-botoes { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.modal-overlay {
+ position: fixed;
+ top: 0; left: 0; right: 0; bottom: 0;
+ background: rgba(15, 23, 42, 0.4);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ z-index: 1000;
+ padding: 12px;
+ backdrop-filter: blur(2px);
+}
+.modal-caixa {
+ background: white;
+ border-radius: 10px;
+ padding: 16px;
+ width: 100%;
+ max-width: 380px;
+ box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+ border: 1px solid var(--border);
+}
+.modal-titulo { font-size: 15px; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+.modal-mensagem { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.4; }
+.modal-acoes { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (max-width: 600px) {
+ html, body {
+  width: 100%;
+  height: auto;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+ }
+ .app-wrapper {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+  padding: 8px 10px calc(68px + env(safe-area-inset-bottom));
+ }
+ .page { min-height: 100%; }
+ header { min-height: 50px; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; font-size: 16px; }
+ .header-titulo { gap: 8px; }
+ .header-menu-icon { font-size: 20px; padding: 2px; }
+ .card { padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; }
+ .home-congregacao-card { padding: 14px; }
+ .home-congregacao-card h3 { font-size: 15px; }
+ .home-congregacao-card #dispNomeLocal { font-size: 14px !important; }
+ .home-congregacao-card #dispDiaHorarioLocal,
+ .home-congregacao-card #dispEnderecoLocal { font-size: 12px !important; line-height: 1.3; }
+ .cards-resumo { grid-template-columns: 1fr; gap: 6px; margin-bottom: 8px; }
+ .resumo { min-height: 60px; gap: 10px; padding: 10px 12px; }
+ .resumo-icone { width: 34px; height: 34px; flex-basis: 34px; font-size: 16px; }
+ .resumo-numero { font-size: 20px; }
+ .resumo-texto { font-size: 14px; }
+ .resumo-label { font-size: 12px; }
+ .home-acesso-titulo { margin: 12px 4px 6px; font-size: 15px; }
+ .menu-botoes { grid-template-columns: 1fr; gap: 6px; padding: 0; background: transparent; box-shadow: none; }
+ .home-menu-button { width: 100%; min-height: 52px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--primary); }
+ .home-menu-icone { background: #f1f5f9; }
+ .home-menu-copy strong { font-size: 13px; color: var(--primary); }
+ .home-menu-copy small { font-size: 11px; color: var(--text-muted); }
+ .home-menu-seta { color: var(--text-muted); }
+ .btn-principal, .btn-secundario, .btn-sucesso, .btn-perigo, .btn-whatsapp { min-height: 38px; padding: 8px 12px; border-radius: 6px; font-size: 12px; }
+ .campo-pesquisa { flex-direction: column; }
+ .form-grid { grid-template-columns: 1fr; }
+ .form-campo label { font-size: 11px; }
+ input, select, textarea { min-height: 38px; padding: 8px; font-size: 13px !important; }
+ .local-orador-slot { grid-template-columns: 1fr; }
+
+ .mobile-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px; padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  background: #fff; border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, .04);
+ }
+ .mobile-nav button { min-width: 0; min-height: 46px; padding: 4px 2px; border: 0; background: transparent; color: var(--text-muted); font-size: 9px; font-weight: 600; cursor: pointer; }
+ .mobile-nav button span { display: block; font-size: 15px; line-height: 1.1; margin-bottom: 2px; }
+ .mobile-nav button:active, .mobile-nav button.active { color: var(--primary); background: #f1f5f9; border-radius: 6px; }
+
+ .modal-overlay { padding: 10px; }
+ .modal-caixa { max-height: calc(100dvh - 20px); overflow-y: auto; padding: 16px; border-radius: 8px; }
+ .modal-titulo { font-size: 15px; }
+ .modal-mensagem { font-size: 12px; }
+}
+</style>
+</head>
+
+<body onload="inicializarApp();">
+
+<div class="app-wrapper">
+
+ <!-- INÍCIO -->
+ <section id="paginaInicio" class="page active">
+  <header>
+   <div class="header-titulo"><span>📚</span><span>Palestras</span></div>
+   <div class="header-acoes">
+    <div class="header-menu-icon" onclick="atualizarInicio(true)" title="Atualizar dados">🔄</div>
+   </div>
+  </header>
+
+  <div class="card home-congregacao-card">
+   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+    <h3 style="margin: 0; color: var(--primary);">🏛️ Congregação Local</h3>
+    <button id="btnEditarCongregacaoLocal" class="btn-principal" style="padding: 4px 8px; font-size: 11px;" onclick="alternarEdicaoCongregacaoLocal()">✏️ Editar</button>
+   </div>
+
+   <div id="visualizacaoCongregacaoLocal">
+    <div style="font-size: 13px; font-weight: 600; color: var(--text);" id="dispNomeLocal">Carregando...</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;" id="dispDiaHorarioLocal">-</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 1px;" id="dispEnderecoLocal">-</div>
+   </div>
+
+   <div id="formularioCongregacaoLocal" style="display: none; margin-top: 8px;">
+    <div class="form-grid">
+     <div class="form-campo form-campo-completo">
+      <label for="inputNomeLocal">Nome da Congregação</label>
+      <input type="text" id="inputNomeLocal" placeholder="Ex.: Congregação Central">
+     </div>
+     <div class="form-campo">
+      <label for="inputDiaLocal">Dia da Reunião</label>
+      <input type="text" id="inputDiaLocal" placeholder="Ex.: Domingo">
+     </div>
+     <div class="form-campo">
+      <label for="inputHorarioLocal">Horário</label>
+      <input type="text" id="inputHorarioLocal" placeholder="Ex.: 18:00">
+     </div>
+     <div class="form-campo form-campo-completo">
+      <label for="inputEnderecoLocal">Endereço</label>
+      <input type="text" id="inputEnderecoLocal" placeholder="Rua, número, bairro">
+     </div>
+    </div>
+    <div class="acoes-formulario" style="margin-top: 8px;">
+     <button class="btn-secundario" onclick="alternarEdicaoCongregacaoLocal()">Cancelar</button>
+     <button class="btn-sucesso" onclick="salvarCongregacaoLocalTela()">💾 Salvar</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="cards-resumo">
+   <div class="card resumo">
+    <div class="resumo-icone">📖</div>
+    <div class="resumo-conteudo">
+     <div id="totalTemas" class="resumo-numero">-</div>
+     <div class="resumo-label">Temas cadastrados</div>
+    </div>
+   </div>
+   <div class="card resumo">
+    <div class="resumo-icone">📅</div>
+    <div class="resumo-conteudo">
+     <div id="arranjoMes" class="resumo-texto">Carregando...</div>
+     <div class="resumo-label">Arranjo do Mês</div>
+    </div>
+   </div>
+   <div class="card resumo">
+    <div class="resumo-icone">🔜</div>
+    <div class="resumo-conteudo">
+     <div id="proximoArranjo" class="resumo-texto">Carregando...</div>
+     <div class="resumo-label">Próximo Arranjo</div>
+    </div>
+   </div>
+  </div>
+
+  <h2 class="home-acesso-titulo">Acesso rápido</h2>
+  <div class="card menu-botoes">
+   <button class="home-menu-button" onclick="abrirTemas()"><span class="home-menu-icone">📖</span><span class="home-menu-copy"><strong>Todos os Temas</strong><small>Encontre um tema pelo número ou título</small></span><span class="home-menu-seta">›</span></button>
+   <button class="home-menu-button" onclick="abrirTemasDoMes()"><span class="home-menu-icone">📅</span><span class="home-menu-copy"><strong>Arranjo Mensal</strong><small>Acompanhe a programação mensal</small></span><span class="home-menu-seta">›</span></button>
+   <button class="home-menu-button" onclick="abrirTrocaTemas()"><span class="home-menu-icone">🔄</span><span class="home-menu-copy"><strong>Oradores Visitantes</strong><small>Organize as designações entre congregações</small></span><span class="home-menu-seta">›</span></button>
+   <button class="home-menu-button" onclick="abrirTemasLocais()"><span class="home-menu-icone">📍</span><span class="home-menu-copy"><strong>Oradores Locais</strong><small>Escolha oradores e envie designações</small></span><span class="home-menu-seta">›</span></button>
+   <button class="home-menu-button" onclick="abrirCongregacoes()"><span class="home-menu-icone">🏛️</span><span class="home-menu-copy"><strong>Congregações</strong><small>Cadastre endereços e programações</small></span><span class="home-menu-seta">›</span></button>
+  </div>
+ </section>
+
+ <!-- TODOS OS TEMAS -->
+ <section id="paginaTemas" class="page">
+  <header>
+   <div class="header-titulo"><span>📖</span><span>Todos os Temas</span></div>
+   <div class="header-menu-icon" onclick="voltarInicio()">🏠</div>
+  </header>
+
+  <div class="card">
+   <div class="campo-pesquisa">
+    <input id="campoTema" type="text" placeholder="Pesquisar por número, tema ou assunto..." onkeydown="if(event.key==='Enter') consultarTemas();">
+    <button class="btn-principal" onclick="consultarTemas()">Pesquisar</button>
+    <button class="btn-sucesso" onclick="abrirFormularioNovoTema()">＋ Novo tema</button>
+    <button class="btn-secundario" onclick="voltarInicio()">Voltar</button>
+   </div>
+  </div>
+
+  <div id="formularioTema" class="card" style="display:none;">
+   <h3 class="form-titulo" id="tituloFormTema">Adicionar Tema</h3>
+   <input type="hidden" id="temaLinha">
+   <div class="form-grid">
+    <div class="form-campo">
+     <label for="formTemaNumero">Número do tema</label>
+     <input id="formTemaNumero" type="text" placeholder="Ex.: 1">
+    </div>
+    <div class="form-campo form-campo-completo">
+     <label for="formTemaTitulo">Título do tema</label>
+     <input id="formTemaTitulo" type="text" placeholder="Digite o título do tema">
+    </div>
+    <div class="form-campo form-campo-completo">
+     <label for="formTemaAssunto">Assunto</label>
+     <textarea id="formTemaAssunto" rows="3" placeholder="Digite o assunto (opcional)"></textarea>
+    </div>
+    <div class="form-campo">
+     <label for="formTemaSituacao">Situação</label>
+     <select id="formTemaSituacao">
+      <option value="">Sem situação definida</option>
+      <option value="Atualizado">Atualizado</option>
+      <option value="Descontinuado">Descontinuado</option>
+     </select>
+    </div>
+   </div>
+   <div class="acoes-formulario">
+    <button class="btn-secundario" onclick="fecharFormularioTema()">Cancelar</button>
+    <button class="btn-sucesso" onclick="salvarTemaTela()">💾 Salvar tema</button>
+   </div>
+  </div>
+
+  <div id="resultadoTemas"></div>
+ </section>
+
+ <!-- CONGREGAÇÕES -->
+ <section id="paginaCongregacoes" class="page">
+  <header>
+   <div class="header-titulo"><span>🏛️</span><span>Congregações</span></div>
+   <div class="header-menu-icon" onclick="voltarInicio()">🏠</div>
+  </header>
+
+  <div class="card">
+   <div class="campo-pesquisa">
+    <input id="campoPesquisaCongregacao" type="text" placeholder="Pesquisar congregação..." onkeydown="if(event.key==='Enter') consultarCongregacoesTela();">
+    <button class="btn-principal" onclick="consultarCongregacoesTela()">Pesquisar</button>
+    <button class="btn-sucesso" onclick="abrirFormularioNovaCongregacao()">＋ Nova</button>
+    <button class="btn-secundario" onclick="voltarInicio()">Voltar</button>
+   </div>
+  </div>
+
+  <div id="formularioCongregacao" style="display:none;" class="card">
+   <h3 class="form-titulo" id="tituloFormCongregacao">Adicionar Congregação</h3>
+   <input type="hidden" id="congLinha">
+   <input type="hidden" id="congNomeOriginal">
+
+   <div class="form-grid">
+    <div class="form-campo form-campo-completo">
+     <label for="congNome">Nome da congregação</label>
+     <input id="congNome" type="text" placeholder="Ex.: Congregação Central">
+    </div>
+    <div class="form-campo form-campo-completo">
+     <label for="congEndereco">Endereço</label>
+     <input id="congEndereco" type="text" placeholder="Endereço completo">
+    </div>
+    <div class="form-campo form-campo-completo">
+     <label for="congLocalizacao">Localização (Link do Google Maps)</label>
+     <input id="congLocalizacao" type="url" placeholder="Cole o link do Google Maps">
+    </div>
+    <div class="form-campo">
+     <label for="congDia">Dia da reunião</label>
+     <input id="congDia" type="text" placeholder="Ex.: Sábado às 19:30">
+    </div>
+    <div class="form-campo">
+     <label for="congAgenda">Agenda (Mês da troca)</label>
+     <input id="congAgenda" type="text" placeholder="Ex.: Novembro de 2026">
+    </div>
+   </div>
+
+   <div style="margin-top: 10px;">
+    <h3>Oradores e Números dos Discursos</h3>
+    <div id="listaOradoresForm" style="margin-bottom: 8px;"></div>
+    <button type="button" class="btn-secundario" onclick="adicionarCampoOradorTema()">＋ Adicionar Orador</button>
+   </div>
+
+   <div class="acoes-formulario" style="margin-top: 10px;">
+    <button class="btn-secundario" onclick="fecharFormularioCongregacao()">Cancelar</button>
+    <button class="btn-sucesso" onclick="salvarCongregacaoTela()">💾 Salvar</button>
+   </div>
+  </div>
+
+  <div id="resultadoCongregacoes"></div>
+ </section>
+
+ <!-- ORADORES VISITANTES (TROCA DE TEMAS) -->
+ <section id="paginaTrocaTemas" class="page">
+  <header>
+   <div class="header-titulo"><span>🔄</span><span>Oradores Visitantes</span></div>
+   <div class="header-menu-icon" onclick="voltarInicio()">🏠</div>
+  </header>
+
+  <div class="card">
+   <div class="form-grid">
+    <div class="form-campo form-campo-completo">
+     <label for="trocaMes">Mês da troca</label>
+     <select id="trocaMes" onchange="consultarTrocaTemasTela()">
+      <option value="">Selecione o mês</option>
+     </select>
+    </div>
+   </div>
+   <div class="acoes-formulario">
+    <button class="btn-secundario" onclick="voltarInicio()">Voltar</button>
+   </div>
+  </div>
+
+  <div id="resultadoTrocaTemas"></div>
+ </section>
+
+ <!-- ORADORES LOCAIS -->
+ <section id="paginaTemasLocais" class="page">
+  <header>
+   <div class="header-titulo"><span>📍</span><span>Oradores Locais</span></div>
+   <div class="header-menu-icon" onclick="voltarInicio()">🏠</div>
+  </header>
+
+  <div class="card">
+   <div class="form-grid">
+    <div class="form-campo form-campo-completo">
+     <label for="selectMesTemasLocais">Mês</label>
+     <select id="selectMesTemasLocais" onchange="carregarTemasLocaisTela()">
+      <option value="">Selecione o mês</option>
+     </select>
+    </div>
+   </div>
+   <div class="acoes-formulario">
+    <button class="btn-sucesso" onclick="abrirFormularioOradorLocal()">＋ Cadastrar</button>
+    <button class="btn-principal" onclick="abrirEscolhaOradoresWhatsApp()">📲 Enviar lista</button>
+    <button id="btnToggleOradoresLocais" class="btn-secundario" onclick="alternarOradoresCadastrados()">👥 Gerenciar cadastrados</button>
+    <button class="btn-secundario" onclick="voltarInicio()">Voltar</button>
+   </div>
+  </div>
+
+  <div id="formularioOradorLocal" class="card" style="display:none;">
+   <h3 class="form-titulo" id="tituloFormularioOradorLocal">Cadastrar orador local</h3>
+   <input type="hidden" id="oradorLocalLinha">
+   <div class="form-grid">
+    <div class="form-campo form-campo-completo">
+     <label for="oradorLocalNome">Nome do Orador:</label>
+     <input id="oradorLocalNome" type="text" placeholder="Nome completo">
+    </div>
+    <div class="form-campo form-campo-completo">
+     <label>Temas já cadastrados</label>
+     <div id="temasAtuaisOradorLocal" class="mensagem">Nenhum tema cadastrado.</div>
+    </div>
+    <div class="form-campo form-campo-completo">
+     <label for="temasNovosOradorLocal">Temas:</label>
+     <select id="temasNovosOradorLocal" multiple size="7"></select>
+     <small>Os temas escolhidos serão adicionados ao cadastro; temas existentes serão mantidos.</small>
+    </div>
+   </div>
+   <div class="acoes-formulario">
+    <button class="btn-secundario" onclick="fecharFormularioOradorLocal()">Cancelar</button>
+    <button class="btn-sucesso" onclick="salvarOradorLocalTela()">💾 Salvar cadastro</button>
+   </div>
+  </div>
+
+  <div id="containerOradoresLocais" style="display:none;"></div>
+
+  <div id="painelArranjoMes" class="card" style="display:none; background:#f1f5f9; border-left:3px solid var(--primary);">
+   <h3 style="margin-top:0; color:var(--primary);">🤝 Congregação programada</h3>
+   <p style="margin:2px 0; font-size: 12px;"><strong>Congregação:</strong> <span id="lblCongregacaoArranjo">-</span></p>
+   <p style="margin:2px 0; font-size: 12px;"><strong>Endereço:</strong> <span id="lblEnderecoArranjo">-</span></p>
+   <p style="margin:2px 0; font-size: 12px;"><strong>Dia e horário:</strong> <span id="lblDiaHorarioArranjo">-</span></p>
+   <p style="margin:2px 0; font-size: 12px;"><strong>Google Maps:</strong> <a id="linkLocalizacaoArranjo" href="#" target="_blank" rel="noopener">Abrir mapa</a></p>
+  </div>
+
+  <div class="card">
+   <h3 style="margin-top:0; color:var(--primary);">🎤 Enviar designação individual</h3>
+   <div class="local-orador-slot">
+    <div class="form-campo">
+     <label for="selectOradorLocalIndividual">Orador</label>
+     <select id="selectOradorLocalIndividual" onchange="selecionarOradorLocalIndividual()">
+      <option value="">Selecione o orador</option>
+     </select>
+    </div>
+    <div class="form-campo">
+     <label for="selectTemaLocalIndividual">Nº do discurso</label>
+     <select id="selectTemaLocalIndividual" onchange="selecionarTemaLocalIndividual()" disabled>
+      <option value="">Selecione o orador primeiro</option>
+     </select>
+    </div>
+    <div class="form-campo">
+     <label for="titTemaLocalIndividual">Tema</label>
+     <input id="titTemaLocalIndividual" type="text" placeholder="Preenchido pelo número" readonly>
+    </div>
+    <button class="btn-whatsapp" onclick="enviarOradorLocalWhatsApp()">📲 WhatsApp</button>
+   </div>
+  </div>
+
+  <div id="painelAdicionarOradoresLocaisMes" class="card" style="display: none;">
+   <h3 style="color:var(--primary); margin-top:0;">📝 Lançamento de Oradores Locais do Mês</h3>
+   <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Preencha até 5 oradores com suas respectivas datas e temas para este mês:</p>
+   <div id="containerSlotsOradoresLocaisMes"></div>
+   <div class="acoes-formulario" style="margin-top: 10px;">
+    <button class="btn-sucesso" onclick="salvarListaOradoresLocaisMes()">💾 Salvar lançamentos</button>
+   </div>
+  </div>
+
+  <div id="modalEscolherOradores" class="modal-overlay" style="display:none;">
+   <div class="modal-caixa" style="max-width:500px; max-height:85vh; overflow:auto;">
+    <div class="modal-titulo">Escolher oradores locais</div>
+    <div class="modal-mensagem">Marque os oradores que deseja incluir na mensagem.</div>
+    <div id="listaEscolhaOradores"></div>
+    <div class="modal-acoes" style="margin-top:12px;">
+     <button class="btn-secundario" onclick="fecharEscolhaOradores()">Cancelar</button>
+     <button class="btn-sucesso" onclick="enviarOradoresEscolhidosWhatsApp()">Enviar</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ARRANJO MENSAL (TEMA DO MÊS) -->
+ <section id="paginaTemasDoMes" class="page">
+  <header>
+   <div class="header-titulo"><span>📅</span><span>Arranjo Mensal</span></div>
+   <div class="header-menu-icon" onclick="voltarInicio()">🏠</div>
+  </header>
+
+  <div class="card">
+   <div class="campo-pesquisa">
+    <select id="selectMesTemasDoMes" onchange="consultarTemasDoMesTela()">
+     <option value="">Selecione o mês</option>
+    </select>
+    <button class="btn-sucesso" onclick="abrirFormularioNovoTemaDoMes()">＋ Novo</button>
+    <button class="btn-whatsapp" onclick="enviarProgramacaoWhatsAppTela()">📲 WhatsApp</button>
+    <button class="btn-secundario" onclick="voltarInicio()">Voltar</button>
+   </div>
+  </div>
+
+  <div id="formularioTemasDoMes" class="card" style="display:none;">
+   <h3 id="tituloFormTemaDoMes">Novo Registro (Tema do Mês)</h3>
+   <input type="hidden" id="tmLinha">
+   <div class="form-grid">
+    <div class="form-campo">
+     <label for="tmData">Data</label>
+     <input type="date" id="tmData">
+    </div>
+    <div class="form-campo">
+     <label for="tmStatus">Status</label>
+     <select id="tmStatus">
+      <option value="Recebendo">Recebendo</option>
+      <option value="Enviando">Enviando</option>
+     </select>
+    </div>
+    <div class="form-campo">
+     <label for="tmNumero">Nº Discurso</label>
+     <input type="text" id="tmNumero" placeholder="Ex.: 12">
+    </div>
+    <div class="form-campo form-campo-completo">
+     <label for="tmTema">Tema do Discurso</label>
+     <input type="text" id="tmTema" placeholder="Título do tema">
+    </div>
+    <div class="form-campo form-campo-completo">
+     <label for="tmOrador">Nome do Orador</label>
+     <input type="text" id="tmOrador" placeholder="Nome do orador">
+    </div>
+    <div class="form-campo form-campo-completo">
+     <label for="tmCongregacao">Congregação</label>
+     <input type="text" id="tmCongregacao" placeholder="Nome da congregação">
+    </div>
+   </div>
+   <div class="acoes-formulario" style="margin-top: 10px;">
+    <button class="btn-secundario" onclick="fecharFormularioTemaDoMes()">Cancelar</button>
+    <button class="btn-sucesso" onclick="salvarTemaDoMesTela()">💾 Salvar</button>
+   </div>
+  </div>
+
+  <div id="resultadoTemasDoMes"></div>
+ </section>
+
+ <nav class="mobile-nav" aria-label="Navegação principal">
+  <button onclick="voltarInicio()"><span>⌂</span>Início</button>
+  <button onclick="abrirTemas()"><span>📖</span>Temas</button>
+  <button onclick="abrirTemasDoMes()"><span>📅</span>Arranjo</button>
+  <button onclick="abrirTrocaTemas()"><span>🔄</span>Visitantes</button>
+  <button onclick="abrirCongregacoes()"><span>🏛️</span>Congregações</button>
+ </nav>
+
+</div>
+
+<div id="modalAppOverlay" class="modal-overlay" style="display:none;">
+ <div class="modal-caixa">
+  <div class="modal-titulo" id="modalAppTitulo">Aviso</div>
+  <div class="modal-mensagem" id="modalAppMensagem">Mensagem</div>
+  <div class="modal-acoes" id="modalAppAcoes">
+   <button class="btn-principal" onclick="fecharModalApp()">OK</button>
+  </div>
+ </div>
+</div>
+
+<script>
+// Estado e caches
+var temasCache = [];
+var congregacoesCache = [];
+var temasDoMesCache = { recebendo: [], enviando: [] };
+var listaOradoresLocaisCache = [];
+var listaTemasLocaisDisponiveisCache = [];
+var catalogoTemasLocaisCarregado = false;
+var mesesCache = null;
+var inicioCarregadoEm = 0;
+var CACHE_INICIO_MS = 45000;
+var modalConfirmCallback = null;
+var slotsLocaisMontados = false;
+
+// ==========================================
+// UTILITÁRIOS E MODAIS
+// ==========================================
+
+function exibirAvisoApp(titulo, mensagem) {
+ document.getElementById('modalAppTitulo').textContent = titulo || 'Aviso';
+ document.getElementById('modalAppMensagem').textContent = mensagem || '';
+ document.getElementById('modalAppAcoes').innerHTML = '<button class="btn-principal" onclick="fecharModalApp()">OK</button>';
+ document.getElementById('modalAppOverlay').style.display = 'flex';
+}
+
+function exibirConfirmacaoApp(titulo, mensagem, callback) {
+ modalConfirmCallback = callback;
+ document.getElementById('modalAppTitulo').textContent = titulo || 'Confirmação';
+ document.getElementById('modalAppMensagem').textContent = mensagem || '';
+ document.getElementById('modalAppAcoes').innerHTML =
+  '<button class="btn-secundario" onclick="fecharModalApp(false)">Cancelar</button>' +
+  '<button class="btn-sucesso" onclick="fecharModalApp(true)">Confirmar</button>';
+ document.getElementById('modalAppOverlay').style.display = 'flex';
+}
+
+function fecharModalApp(resposta) {
+ document.getElementById('modalAppOverlay').style.display = 'none';
+ if (typeof modalConfirmCallback === 'function' && resposta !== undefined) {
+  var fn = modalConfirmCallback;
+  modalConfirmCallback = null;
+  if (resposta) fn();
+ }
+}
+
+function escapar(texto) {
+ if (!texto) return '';
+ return String(texto)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+}
+
+function formatarDataBR(dataISO) {
+ var partes = (dataISO || '').split('-');
+ return partes.length === 3 ? partes[2] + '/' + partes[1] + '/' + partes[0] : (dataISO || '');
+}
+
+function badgeSituacaoHtml(situacao) {
+ var sit = String(situacao || '').trim().toLowerCase();
+ if (sit === 'atualizado') return '<span class="badge-situacao badge-atualizado">Atualizado</span>';
+ if (sit === 'descontinuado') return '<span class="badge-situacao badge-descontinuado">Descontinuado</span>';
+ return '';
+}
+
+function destacarBotaoNav(idPagina) {
+ var botoes = document.querySelectorAll('.mobile-nav button');
+ botoes.forEach(function(b) { b.classList.remove('active'); });
+ var mapa = {
+  'paginaInicio': 0,
+  'paginaTemas': 1,
+  'paginaTemasDoMes': 2,
+  'paginaTrocaTemas': 3,
+  'paginaCongregacoes': 4
+ };
+ if (mapa[idPagina] !== undefined && botoes[mapa[idPagina]]) {
+  botoes[mapa[idPagina]].classList.add('active');
+ }
+}
+
+function mostrarPagina(id) {
+ document.querySelectorAll('.page').forEach(function(page) { page.classList.remove('active'); });
+ var p = document.getElementById(id);
+ if (p) p.classList.add('active');
+ var wrapper = document.querySelector('.app-wrapper');
+ if (wrapper) wrapper.scrollTop = 0;
+ destacarBotaoNav(id);
+}
+
+// Função unificada para popular qualquer <select> de meses
+function carregarMesesSelect(idSelect, aposCarregar) {
+ var select = document.getElementById(idSelect);
+ if (!select) return;
+
+ var valorAtual = select.value;
+
+ function preencher(meses) {
+  select.innerHTML = '<option value="">Selecione o mês</option>';
+  (meses || []).forEach(function(item) {
+   var option = document.createElement('option');
+   option.value = item.valor;
+   option.textContent = item.texto;
+   select.appendChild(option);
+  });
+  if (valorAtual) select.value = valorAtual;
+  if (typeof aposCarregar === 'function') aposCarregar();
+ }
+
+ if (mesesCache) {
+  preencher(mesesCache);
+  return;
+ }
+
+ select.innerHTML = '<option value="">Carregando meses...</option>';
+ google.script.run
+  .withSuccessHandler(function(meses) {
+   mesesCache = meses || [];
+   preencher(mesesCache);
+  })
+  .withFailureHandler(function() {
+   select.innerHTML = '<option value="">Erro ao carregar meses</option>';
+  })
+  .obterMeses();
+}
+
+// ==========================================
+// NAVEGAÇÃO
+// ==========================================
+
+function inicializarApp() {
+ destacarBotaoNav('paginaInicio');
+ atualizarInicio(true);
+}
+
+function atualizarInicio(forcar) {
+ var agora = Date.now();
+ if (!forcar && inicioCarregadoEm && (agora - inicioCarregadoEm) < CACHE_INICIO_MS) {
+  return;
+ }
+ inicioCarregadoEm = agora;
+ carregarResumo();
+ carregarCongregacaoLocal();
+}
+
+function voltarInicio() {
+ mostrarPagina('paginaInicio');
+ atualizarInicio(false);
+}
+
+function abrirTemas() {
+ mostrarPagina('paginaTemas');
+ consultarTemas();
+}
+
+function abrirTemasDoMes() {
+ mostrarPagina('paginaTemasDoMes');
+ carregarMesesSelect('selectMesTemasDoMes');
+}
+
+function abrirTrocaTemas() {
+ mostrarPagina('paginaTrocaTemas');
+ carregarMesesSelect('trocaMes');
+}
+
+function abrirTemasLocais() {
+ mostrarPagina('paginaTemasLocais');
+ carregarMesesSelect('selectMesTemasLocais', carregarTemasLocaisTela);
+}
+
+function abrirCongregacoes() {
+ mostrarPagina('paginaCongregacoes');
+ consultarCongregacoesTela();
+}
+
+// ==========================================
+// INÍCIO / RESUMO / CONGREGAÇÃO LOCAL
+// ==========================================
+
+function carregarResumo() {
+ google.script.run
+  .withSuccessHandler(function(dados) {
+   if (dados) {
+    document.getElementById('totalTemas').textContent = dados.totalTemas || 0;
+    document.getElementById('arranjoMes').textContent = dados.arranjoMes || 'Não programado';
+    document.getElementById('proximoArranjo').textContent = dados.proximoArranjo || 'Não programado';
+   }
+  })
+  .withFailureHandler(function(erro) { console.error(erro); })
+  .obterResumoInicial();
+}
+
+function carregarCongregacaoLocal() {
+ google.script.run
+  .withSuccessHandler(function(dados) {
+   if (dados && dados.nome) {
+    document.getElementById('dispNomeLocal').textContent = dados.nome;
+    document.getElementById('dispDiaHorarioLocal').textContent = (dados.dia || 'Dia não definido') + ' às ' + (dados.horario || '--:--');
+    document.getElementById('dispEnderecoLocal').textContent = dados.endereco || 'Endereço não definido';
+
+    document.getElementById('inputNomeLocal').value = dados.nome || '';
+    document.getElementById('inputDiaLocal').value = dados.dia || '';
+    document.getElementById('inputHorarioLocal').value = dados.horario || '';
+    document.getElementById('inputEnderecoLocal').value = dados.endereco || '';
+   } else {
+    document.getElementById('dispNomeLocal').textContent = 'Nenhuma congregação cadastrada';
+    document.getElementById('dispDiaHorarioLocal').textContent = 'Clique em Editar para preencher os dados.';
+    document.getElementById('dispEnderecoLocal').textContent = '';
+   }
+  })
+  .obterCongregacaoLocal();
+}
+
+function alternarEdicaoCongregacaoLocal() {
+ var visualizacao = document.getElementById('visualizacaoCongregacaoLocal');
+ var formulario = document.getElementById('formularioCongregacaoLocal');
+ var btnEditar = document.getElementById('btnEditarCongregacaoLocal');
+ var abrir = formulario.style.display === 'none';
+
+ formulario.style.display = abrir ? 'block' : 'none';
+ visualizacao.style.display = abrir ? 'none' : 'block';
+ btnEditar.style.display = abrir ? 'none' : 'block';
+}
+
+function salvarCongregacaoLocalTela() {
+ var dados = {
+  nome: document.getElementById('inputNomeLocal').value.trim(),
+  dia: document.getElementById('inputDiaLocal').value.trim(),
+  horario: document.getElementById('inputHorarioLocal').value.trim(),
+  endereco: document.getElementById('inputEnderecoLocal').value.trim()
+ };
+ if (!dados.nome) {
+  exibirAvisoApp('Atenção', 'Informe o nome da congregação.');
+  return;
+ }
+ google.script.run
+  .withSuccessHandler(function() {
+   alternarEdicaoCongregacaoLocal();
+   carregarCongregacaoLocal();
+   exibirAvisoApp('Sucesso', 'Informações da congregação local salvas.');
+  })
+  .withFailureHandler(function(erro) {
+   exibirAvisoApp('Erro', 'Erro ao salvar congregação local: ' + (erro.message || erro));
+  })
+  .salvarCongregacaoLocal(dados);
+}
+
+// ==========================================
+// TEMAS
+// ==========================================
+
+function consultarTemas() {
+ var termo = document.getElementById('campoTema').value.trim();
+ var resultado = document.getElementById('resultadoTemas');
+ resultado.innerHTML = '<div class="card loading">Consultando...</div>';
+
+ google.script.run
+  .withSuccessHandler(function(dados) {
+   temasCache = dados || [];
+   if (!temasCache.length) {
+    resultado.innerHTML = '<div class="card mensagem">Nenhum tema encontrado.</div>';
+    return;
+   }
+   var html = '';
+   temasCache.forEach(function(item) {
+    var badge = badgeSituacaoHtml(item.situacao);
+    html += '<div class="card">' +
+     '<div style="display:flex; justify-content:space-between; align-items:flex-start;">' +
+     '<div style="color:var(--primary); font-weight:600; font-size:13px;">Tema nº ' + escapar(item.numero) + '</div>' +
+     '<button class="btn-principal" style="padding:4px 8px; font-size:11px;" onclick="abrirFormularioEditarTema(' + item.linha + ')">✏️ Editar</button>' +
+     '</div>' +
+     '<div style="font-size:14px; font-weight:600; margin:4px 0;">' + escapar(item.tema) + '</div>';
+
+    if (item.assunto) {
+     html += '<div style="color:var(--text-muted); font-size:12px;"><strong>Assunto:</strong> ' + escapar(item.assunto) + '</div>';
+    }
+    if (badge) {
+     html += '<div style="margin-top:4px;"><strong>Situação:</strong> ' + badge + '</div>';
+    }
+    if (item.apresentacoes && item.apresentacoes.length) {
+     html += '<div style="margin-top:8px; font-size:12px;"><strong>Últimas apresentações:</strong><br>' +
+      item.apresentacoes.map(function(ap) { return '<span class="chip">' + ap.ano + ' — ' + ap.data + '</span>'; }).join('') +
+      '</div>';
+    }
+    html += '</div>';
+   });
+   resultado.innerHTML = html;
+  })
+  .withFailureHandler(function(erro) {
+   resultado.innerHTML = '<div class="card mensagem">Erro ao consultar os temas.<br>' + escapar(erro.message || erro) + '</div>';
+  })
+  .consultarTemas(termo);
+}
+
+function abrirFormularioNovoTema() {
+ document.getElementById('temaLinha').value = '';
+ document.getElementById('tituloFormTema').textContent = 'Adicionar Tema';
+ document.getElementById('formTemaNumero').value = '';
+ document.getElementById('formTemaTitulo').value = '';
+ document.getElementById('formTemaAssunto').value = '';
+ document.getElementById('formTemaSituacao').value = '';
+ var form = document.getElementById('formularioTema');
+ form.style.display = 'block';
+ form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function abrirFormularioEditarTema(linha) {
+ var item = temasCache.find(function(t) { return Number(t.linha) === Number(linha); });
+ if (!item) { exibirAvisoApp('Aviso', 'Tema não encontrado.'); return; }
+ document.getElementById('temaLinha').value = item.linha;
+ document.getElementById('tituloFormTema').textContent = 'Editar Tema';
+ document.getElementById('formTemaNumero').value = item.numero || '';
+ document.getElementById('formTemaTitulo').value = item.tema || '';
+ document.getElementById('formTemaAssunto').value = item.assunto || '';
+ document.getElementById('formTemaSituacao').value = item.situacao || '';
+ var form = document.getElementById('formularioTema');
+ form.style.display = 'block';
+ form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function fecharFormularioTema() {
+ document.getElementById('formularioTema').style.display = 'none';
+}
+
+function salvarTemaTela() {
+ var dados = {
+  linha: document.getElementById('temaLinha').value,
+  numero: document.getElementById('formTemaNumero').value.trim(),
+  tema: document.getElementById('formTemaTitulo').value.trim(),
+  assunto: document.getElementById('formTemaAssunto').value.trim(),
+  situacao: document.getElementById('formTemaSituacao').value
+ };
+ if (!dados.numero) { exibirAvisoApp('Aviso', 'Informe o número do tema.'); return; }
+ if (!dados.tema) { exibirAvisoApp('Aviso', 'Informe o título do tema.'); return; }
+
+ google.script.run
+  .withSuccessHandler(function() {
+   fecharFormularioTema();
+   inicioCarregadoEm = 0;
+   consultarTemas();
+   exibirAvisoApp('Sucesso', 'Tema salvo com sucesso.');
+  })
+  .withFailureHandler(function(erro) {
+   exibirAvisoApp('Erro', 'Erro ao salvar tema: ' + (erro.message || erro));
+  })
+  .salvarTema(dados);
+}
+
+// ==========================================
+// CONGREGAÇÕES
+// ==========================================
+
+function consultarCongregacoesTela() {
+ var termo = document.getElementById('campoPesquisaCongregacao').value.trim();
+ var resultado = document.getElementById('resultadoCongregacoes');
+ resultado.innerHTML = '<div class="card loading">Carregando congregações...</div>';
+
+ google.script.run
+  .withSuccessHandler(function(dados) {
+   congregacoesCache = dados || [];
+   if (!congregacoesCache.length) {
+    resultado.innerHTML = '<div class="card mensagem">Nenhuma congregação encontrada.</div>';
+    return;
+   }
+   var html = '';
+   congregacoesCache.forEach(function(item) {
+    var linkMapa = item.localizacao ? '<a href="' + escapar(item.localizacao) + '" target="_blank" class="btn-link">🗺️ Mapa</a>' : '';
+    var htmlOradores = '';
+    if (item.oradoresTemas && item.oradoresTemas.length > 0) {
+     htmlOradores = '<div style="margin-top:8px; font-size:12px; background:#f8fafc; padding:8px; border-radius:6px; border:1px solid var(--border);"><strong>Oradores e Discursos:</strong><ul style="margin:4px 0 0 16px; padding:0;">';
+     item.oradoresTemas.forEach(function(ot) {
+      htmlOradores += '<li style="margin-bottom:2px;"><strong>' + escapar(ot.orador) + '</strong> — Nrs: ' + escapar(ot.numeros) + '</li>';
+     });
+     htmlOradores += '</ul></div>';
+    }
+    html += '<div class="card">' +
+     '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+     '<div style="flex:1; word-break:break-word;">' +
+     '<h3 style="margin:0 0 4px 0; color:var(--primary); font-size:14px;">' + escapar(item.nome) + '</h3>' +
+     '<div style="font-size:12px;"><strong>Endereço:</strong> ' + escapar(item.endereco) + ' ' + linkMapa + '</div>' +
+     '<div style="font-size:12px; margin-top:2px; color:var(--text-muted);"><strong>Reunião:</strong> ' + escapar(item.diaReuniao) + ' | <strong>Agenda:</strong> ' + escapar(item.agenda) + '</div>' +
+     htmlOradores +
+     '</div>' +
+     '<div style="display:flex; gap:4px; flex-shrink:0;">' +
+     '<button class="btn-principal" style="padding:6px 8px; font-size:11px;" onclick="abrirFormularioEditarCongregacao(' + item.linha + ')">✏️</button>' +
+     '<button class="btn-perigo" style="padding:6px 8px; font-size:11px;" onclick="excluirCongregacaoTela(' + item.linha + ')">🗑️</button>' +
+     '</div></div></div>';
+   });
+   resultado.innerHTML = html;
+  })
+  .withFailureHandler(function(erro) {
+   resultado.innerHTML = '<div class="card mensagem">Erro ao carregar congregações.<br>' + escapar(erro.message || erro) + '</div>';
+  })
+  .consultarCongregacoes(termo);
+}
+
+function abrirFormularioNovaCongregacao() {
+ document.getElementById('congLinha').value = '';
+ document.getElementById('congNomeOriginal').value = '';
+ document.getElementById('tituloFormCongregacao').textContent = 'Adicionar Congregação';
+ document.getElementById('congNome').value = '';
+ document.getElementById('congEndereco').value = '';
+ document.getElementById('congLocalizacao').value = '';
+ document.getElementById('congDia').value = '';
+ document.getElementById('congAgenda').value = '';
+ document.getElementById('listaOradoresForm').innerHTML = '';
+ adicionarCampoOradorTema();
+ var form = document.getElementById('formularioCongregacao');
+ form.style.display = 'block';
+ form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function abrirFormularioEditarCongregacao(linha) {
+ var item = congregacoesCache.find(function(c) { return Number(c.linha) === Number(linha); });
+ if (!item) { exibirAvisoApp('Aviso', 'Congregação não encontrada.'); return; }
+ document.getElementById('congLinha').value = item.linha;
+ document.getElementById('congNomeOriginal').value = item.nome || '';
+ document.getElementById('tituloFormCongregacao').textContent = 'Editar Congregação';
+ document.getElementById('congNome').value = item.nome || '';
+ document.getElementById('congEndereco').value = item.endereco || '';
+ document.getElementById('congLocalizacao').value = item.localizacao || '';
+ document.getElementById('congDia').value = item.diaReuniao || '';
+ document.getElementById('congAgenda').value = item.agenda || '';
+
+ var containerOradores = document.getElementById('listaOradoresForm');
+ containerOradores.innerHTML = '';
+ if (item.oradoresTemas && item.oradoresTemas.length > 0) {
+  item.oradoresTemas.forEach(function(ot) { adicionarCampoOradorTema(ot.orador, ot.numeros); });
+ } else {
+  adicionarCampoOradorTema();
+ }
+ var form = document.getElementById('formularioCongregacao');
+ form.style.display = 'block';
+ form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function adicionarCampoOradorTema(orador, numeros) {
+ var container = document.getElementById('listaOradoresForm');
+ var div = document.createElement('div');
+ div.className = 'form-grid';
+ div.style.cssText = 'margin-bottom:6px; background:#f8fafc; padding:8px; border-radius:6px; border:1px solid var(--border);';
+ div.innerHTML =
+  '<div class="form-campo"><input type="text" class="input-orador" value="' + escapar(orador || '') + '" placeholder="Nome do orador"></div>' +
+  '<div class="form-campo" style="display:flex; flex-direction:row; gap:4px;">' +
+  '<input type="text" class="input-numeros" value="' + escapar(numeros || '') + '" placeholder="Números (ex: 12, 45)" style="flex:1;">' +
+  '<button type="button" class="btn-perigo" style="padding:0 10px;" onclick="this.parentElement.parentElement.remove()">🗑</button>' +
+  '</div>';
+ container.appendChild(div);
+}
+
+function fecharFormularioCongregacao() {
+ document.getElementById('formularioCongregacao').style.display = 'none';
+}
+
+function salvarCongregacaoTela() {
+ var dados = {
+  linha: document.getElementById('congLinha').value,
+  nomeOriginal: document.getElementById('congNomeOriginal').value.trim(),
+  nome: document.getElementById('congNome').value.trim(),
+  endereco: document.getElementById('congEndereco').value.trim(),
+  localizacao: document.getElementById('congLocalizacao').value.trim(),
+  diaReuniao: document.getElementById('congDia').value.trim(),
+  agenda: document.getElementById('congAgenda').value.trim(),
+  oradoresTemas: []
+ };
+ if (!dados.nome) { exibirAvisoApp('Atenção', 'Informe o nome da congregação.'); return; }
+
+ document.querySelectorAll('#listaOradoresForm > div').forEach(function(bloco) {
+  var orador = bloco.querySelector('.input-orador').value.trim();
+  var numeros = bloco.querySelector('.input-numeros').value.trim();
+  if (orador || numeros) dados.oradoresTemas.push({ orador: orador, numeros: numeros });
+ });
+
+ google.script.run
+  .withSuccessHandler(function() {
+   fecharFormularioCongregacao();
+   mesesCache = null;
+   inicioCarregadoEm = 0;
+   consultarCongregacoesTela();
+   exibirAvisoApp('Sucesso', 'Congregação salva com sucesso.');
+  })
+  .withFailureHandler(function(erro) {
+   exibirAvisoApp('Erro', 'Erro ao salvar: ' + (erro.message || erro));
+  })
+  .salvarCongregacao(dados);
+}
+
+function excluirCongregacaoTela(linha) {
+ exibirConfirmacaoApp('Excluir Congregação', 'Deseja realmente excluir esta congregação?', function() {
+  google.script.run
+   .withSuccessHandler(function() {
+    mesesCache = null;
+    inicioCarregadoEm = 0;
+    consultarCongregacoesTela();
+    exibirAvisoApp('Sucesso', 'Congregação excluída.');
+   })
+   .withFailureHandler(function(erro) {
+    exibirAvisoApp('Erro', 'Erro ao excluir: ' + (erro.message || erro));
+   })
+   .excluirCongregacao(linha);
+ });
+}
+
+// ==========================================
+// ORADORES VISITANTES (TROCA DE TEMAS)
+// ==========================================
+
+function consultarTrocaTemasTela() {
+ var valorMes = document.getElementById('trocaMes').value;
+ var resultado = document.getElementById('resultadoTrocaTemas');
+ if (!valorMes) { resultado.innerHTML = ''; return; }
+
+ resultado.innerHTML = '<div class="card loading">Buscando a congregação agendada e os temas...</div>';
+
+ google.script.run
+  .withSuccessHandler(function(dados) {
+   if (!dados || !dados.length) {
+    resultado.innerHTML = '<div class="card mensagem">Nenhuma congregação foi encontrada com este mês na coluna Agenda.</div>';
+    return;
+   }
+   var html = '';
+   dados.forEach(function(cong, indiceCong) {
+    html += '<div class="card troca-congregacao" data-congregacao-index="' + indiceCong + '">' +
+     '<h3 style="margin-bottom:4px; font-size:14px;">🏛️ ' + escapar(cong.congregacao) + '</h3>' +
+     (cong.endereco ? '<div style="font-size:12px;color:var(--text-muted);"><strong>Endereço:</strong> ' + escapar(cong.endereco) + '</div>' : '') +
+     '<div style="margin-top:8px; font-size:12px; font-weight:600;">Selecione os temas para a troca:</div>';
+
+    if (!cong.oradores || !cong.oradores.length) {
+     html += '<div class="mensagem">Nenhum orador cadastrado para esta agenda.</div>';
+    } else {
+     cong.oradores.forEach(function(orador, indiceOrador) {
+      html += '<div class="troca-orador"><div class="troca-orador-titulo">🎤 ' + escapar(orador.nome || 'Orador') + '</div>';
+      if (!orador.temas || !orador.temas.length) {
+       html += '<div style="color:var(--text-muted); font-size:12px;">Nenhum tema cadastrado para este orador.</div>';
+      } else {
+       orador.temas.forEach(function(tema, indiceTema) {
+        var id = 'trocaTema_' + indiceCong + '_' + indiceOrador + '_' + indiceTema;
+        var badge = badgeSituacaoHtml(tema.situacao);
+        html += '<label class="troca-tema-item" for="' + id + '">' +
+         '<input type="checkbox" id="' + id + '" class="troca-checkbox" data-congregacao="' + indiceCong + '" data-orador="' + indiceOrador + '" data-tema="' + indiceTema + '">' +
+         '<div class="troca-tema-info">' +
+         '<div class="troca-tema-nome">' + escapar(tema.numero) + ' — ' + escapar(tema.tema) + '</div>' +
+         '<div class="troca-tema-data">Última realização: ' + escapar(tema.ultimaData || 'não encontrada') + (badge ? ' ' + badge : '') + '</div>' +
+         '</div></label>';
+       });
+      }
+      html += '</div>';
+     });
+    }
+
+    html += '<div class="troca-acoes">' +
+     '<button class="btn-sucesso" onclick="criarArranjoTrocaTemas(' + indiceCong + ')">📅 Criar Arranjo</button>' +
+     '<button class="btn-whatsapp" onclick="enviarTrocaTemasWhatsApp(' + indiceCong + ')">📲 WhatsApp</button>' +
+     '<button class="btn-secundario" onclick="marcarNenhumTemaTroca(' + indiceCong + ')">Limpar</button>' +
+     '</div></div>';
+   });
+   resultado.innerHTML = html;
+   window.dadosTrocaTemasAtual = dados;
+  })
+  .withFailureHandler(function(erro) {
+   resultado.innerHTML = '<div class="card mensagem">Erro ao buscar a troca de temas.<br>' + escapar(erro.message || erro) + '</div>';
+  })
+  .consultarTrocaTemasPorMes(valorMes);
+}
+
+function criarArranjoTrocaTemas(indiceCong) {
+ var dados = window.dadosTrocaTemasAtual || [];
+ var congregacao = dados[indiceCong];
+ if (!congregacao) return;
+
+ var checkboxes = document.querySelectorAll('.troca-checkbox[data-congregacao="' + indiceCong + '"]:checked');
+ if (!checkboxes.length) { exibirAvisoApp('Atenção', 'Selecione pelo menos um tema para criar o arranjo.'); return; }
+
+ var valorMes = document.getElementById('trocaMes').value;
+ if (!valorMes) { exibirAvisoApp('Atenção', 'Selecione um mês válido.'); return; }
+
+ var itensSelecionados = [];
+ checkboxes.forEach(function(cb) {
+  var orador = congregacao.oradores[Number(cb.dataset.orador)];
+  var tema = orador && orador.temas ? orador.temas[Number(cb.dataset.tema)] : null;
+  if (orador && tema) {
+   itensSelecionados.push({ orador: orador.nome, numero: tema.numero, tema: tema.tema });
+  }
+ });
+
+ exibirConfirmacaoApp(
+  'Criar Arranjo',
+  'Deseja criar o arranjo com ' + itensSelecionados.length + ' discurso(s) selecionado(s) e salvar em "Tema do Mês"?',
+  function() {
+   google.script.run
+    .withSuccessHandler(function(res) {
+     mesesCache = null;
+     inicioCarregadoEm = 0;
+     exibirAvisoApp('Sucesso', 'Arranjo criado com sucesso! ' + res.quantidade + ' discurso(s) adicionado(s) na página Arranjo Mensal.');
+    })
+    .withFailureHandler(function(erro) {
+     exibirAvisoApp('Erro', 'Erro ao criar arranjo: ' + (erro.message || erro));
+    })
+    .salvarArranjoTrocaTemas({
+     valorMes: valorMes,
+     congregacaoVisitante: congregacao.congregacao,
+     itens: itensSelecionados
+    });
+  }
+ );
+}
+
+function marcarNenhumTemaTroca(indiceCong) {
+ document.querySelectorAll('.troca-checkbox[data-congregacao="' + indiceCong + '"]').forEach(function(cb) { cb.checked = false; });
+}
+
+function enviarTrocaTemasWhatsApp(indiceCong) {
+ var dados = window.dadosTrocaTemasAtual || [];
+ var congregacao = dados[indiceCong];
+ if (!congregacao) return;
+
+ var checkboxes = document.querySelectorAll('.troca-checkbox[data-congregacao="' + indiceCong + '"]:checked');
+ if (!checkboxes.length) { exibirAvisoApp('Atenção', 'Selecione pelo menos um tema para enviar.'); return; }
+
+ var selecionados = {};
+ checkboxes.forEach(function(cb) {
+  var indiceOrador = Number(cb.dataset.orador);
+  var orador = congregacao.oradores[indiceOrador];
+  var tema = orador && orador.temas ? orador.temas[Number(cb.dataset.tema)] : null;
+  if (!orador || !tema) return;
+  if (!selecionados[indiceOrador]) selecionados[indiceOrador] = { nome: orador.nome, temas: [] };
+  selecionados[indiceOrador].temas.push(tema);
+ });
+
+ var select = document.getElementById('trocaMes');
+ var mesTexto = select && select.selectedOptions.length ? select.selectedOptions[0].textContent : '';
+ var mensagem = 'Troca de Temas — ' + mesTexto + '\nCongregação: ' + congregacao.congregacao + '\n\n';
+ Object.keys(selecionados).forEach(function(chave) {
+  var item = selecionados[chave];
+  mensagem += item.nome + '\n';
+  item.temas.forEach(function(tema) {
+   mensagem += '• ' + tema.numero + ' — ' + tema.tema + '\n';
+  });
+  mensagem += '\n';
+ });
+ window.open('https://wa.me/?text=' + encodeURIComponent(mensagem.trim()), '_blank');
+}
+
+// ==========================================
+// ARRANJO MENSAL (TEMA DO MÊS)
+// ==========================================
+
+function consultarTemasDoMesTela() {
+ var valorMes = document.getElementById('selectMesTemasDoMes').value;
+ var resultado = document.getElementById('resultadoTemasDoMes');
+ if (!valorMes) {
+  resultado.innerHTML = '<div class="card mensagem">Selecione um mês para consultar.</div>';
+  return;
+ }
+
+ resultado.innerHTML = '<div class="card loading">Carregando programação do mês...</div>';
+
+ google.script.run
+  .withSuccessHandler(function(dados) {
+   temasDoMesCache = dados || { recebendo: [], enviando: [] };
+   var recebendo = temasDoMesCache.recebendo || [];
+   var enviando = temasDoMesCache.enviando || [];
+
+   if (!recebendo.length && !enviando.length) {
+    resultado.innerHTML = '<div class="card mensagem">Nenhum discurso agendado para este mês.</div>';
+    return;
+   }
+
+   var html = '';
+   if (recebendo.length) {
+    html += '<div class="card"><h3 style="color:var(--accent); margin-bottom:8px; font-size:14px;">📥 Recebendo Oradores (Na nossa congregação)</h3>';
+    recebendo.forEach(function(item) { html += renderizarItemTemaDoMes(item, true); });
+    html += '</div>';
+   }
+   if (enviando.length) {
+    html += '<div class="card"><h3 style="color:var(--primary); margin-bottom:8px; font-size:14px;">📤 Enviando Oradores</h3>';
+    enviando.forEach(function(item) { html += renderizarItemTemaDoMes(item, false); });
+    html += '</div>';
+   }
+   resultado.innerHTML = html;
+  })
+  .withFailureHandler(function(erro) {
+   resultado.innerHTML = '<div class="card mensagem">Erro ao carregar a programação.<br>' + escapar(erro.message || erro) + '</div>';
+  })
+  .consultarTemasDoMes(valorMes);
+}
+
+// Função única para Recebendo e Enviando
+function renderizarItemTemaDoMes(item, permitirSalvarTemas) {
+ var dataBR = formatarDataBR(item.data);
+ var tipo = (item.status || (permitirSalvarTemas ? 'Recebendo' : 'Enviando')).toLowerCase();
+ var numTema = String(item.numero || '').replace(/'/g, "\\'");
+ var dtTema = String(item.data || '').replace(/'/g, "\\'");
+
+ var botoes = '';
+ if (item.eLocal) {
+  botoes = '<span class="badge-situacao badge-local">Origem: Temas locais</span>';
+ } else {
+  if (permitirSalvarTemas) {
+   botoes += '<button class="btn-sucesso" style="padding:3px 6px; font-size:11px;" onclick="salvarRealizacaoNaAbaTemasTela(\'' + numTema + '\', \'' + dtTema + '\')" title="Registrar realização na aba Temas">💾 Salvar em Temas</button>';
+  }
+  botoes += '<button class="btn-principal" style="padding:3px 6px; font-size:11px;" onclick="abrirFormularioEditarTemaDoMes(' + item.linha + ', \'' + tipo + '\')">✏️ Editar</button>' +
+   '<button class="btn-perigo" style="padding:3px 6px; font-size:11px;" onclick="excluirTemaDoMesTela(' + item.linha + ')">🗑️</button>';
+ }
+
+ return '<div class="item-mes-card">' +
+  '<div class="item-mes-topo">' +
+  '<strong style="color:var(--primary); font-size:13px;">📅 ' + dataBR + '</strong>' +
+  '<div class="item-mes-botoes">' + botoes + '</div>' +
+  '</div>' +
+  '<div style="font-weight:600; font-size:14px; margin-top:4px;">' + (item.numero ? 'Nº ' + escapar(item.numero) + ' — ' : '') + escapar(item.tema) + '</div>' +
+  '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;"><strong>Orador:</strong> ' + escapar(item.orador || 'Não informado') + '</div>' +
+  '<div style="font-size:12px; color:var(--text-muted); margin-top:1px;"><strong>Congregação:</strong> ' + escapar(item.congregacao || 'Não informada') + '</div>' +
+  '</div>';
+}
+
+function abrirFormularioNovoTemaDoMes() {
+ document.getElementById('tmLinha').value = '';
+ document.getElementById('tituloFormTemaDoMes').textContent = 'Novo Registro (Tema do Mês)';
+ document.getElementById('tmData').value = '';
+ document.getElementById('tmStatus').value = 'Recebendo';
+ document.getElementById('tmNumero').value = '';
+ document.getElementById('tmTema').value = '';
+ document.getElementById('tmOrador').value = '';
+ document.getElementById('tmCongregacao').value = '';
+ var form = document.getElementById('formularioTemasDoMes');
+ form.style.display = 'block';
+ form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function abrirFormularioEditarTemaDoMes(linha, tipo) {
+ var lista = tipo === 'recebendo' ? temasDoMesCache.recebendo : temasDoMesCache.enviando;
+ var item = (lista || []).find(function(i) { return !i.eLocal && Number(i.linha) === Number(linha); });
+ if (!item) return;
+
+ document.getElementById('tmLinha').value = item.linha;
+ document.getElementById('tituloFormTemaDoMes').textContent = 'Editar Registro';
+ document.getElementById('tmData').value = item.data || '';
+ document.getElementById('tmStatus').value = item.status || 'Recebendo';
+ document.getElementById('tmNumero').value = item.numero || '';
+ document.getElementById('tmTema').value = item.tema || '';
+ document.getElementById('tmOrador').value = item.orador || '';
+ document.getElementById('tmCongregacao').value = item.congregacao || '';
+ var form = document.getElementById('formularioTemasDoMes');
+ form.style.display = 'block';
+ form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function fecharFormularioTemaDoMes() {
+ document.getElementById('formularioTemasDoMes').style.display = 'none';
+}
+
+function salvarTemaDoMesTela() {
+ var dados = {
+  linha: document.getElementById('tmLinha').value,
+  data: document.getElementById('tmData').value,
+  status: document.getElementById('tmStatus').value,
+  numero: document.getElementById('tmNumero').value.trim(),
+  tema: document.getElementById('tmTema').value.trim(),
+  orador: document.getElementById('tmOrador').value.trim(),
+  congregacao: document.getElementById('tmCongregacao').value.trim()
+ };
+ if (!dados.data) { exibirAvisoApp('Aviso', 'Informe a data do discurso.'); return; }
+
+ var funcaoChamada = dados.linha ? 'editarTemaDoMes' : 'adicionarTemaDoMes';
+ google.script.run
+  .withSuccessHandler(function() {
+   fecharFormularioTemaDoMes();
+   mesesCache = null;
+   consultarTemasDoMesTela();
+   exibirAvisoApp('Sucesso', 'Registro salvo com sucesso.');
+  })
+  .withFailureHandler(function(erro) {
+   exibirAvisoApp('Erro', 'Erro ao salvar: ' + (erro.message || erro));
+  })[funcaoChamada](dados);
+}
+
+function excluirTemaDoMesTela(linha) {
+ exibirConfirmacaoApp('Excluir Registro', 'Deseja realmente excluir este discurso da programação do mês?', function() {
+  google.script.run
+   .withSuccessHandler(function() {
+    mesesCache = null;
+    consultarTemasDoMesTela();
+    exibirAvisoApp('Sucesso', 'Registro excluído.');
+   })
+   .withFailureHandler(function(erro) {
+    exibirAvisoApp('Erro', 'Erro ao excluir: ' + (erro.message || erro));
+   })
+   .excluirTemaDoMes(linha);
+ });
+}
+
+function enviarProgramacaoWhatsAppTela() {
+ var valorMes = document.getElementById('selectMesTemasDoMes').value;
+ if (!valorMes) { exibirAvisoApp('Atenção', 'Selecione um mês para enviar a programação.'); return; }
+ google.script.run
+  .withSuccessHandler(function(textoMensagem) {
+   if (!textoMensagem) { exibirAvisoApp('Aviso', 'Nenhuma mensagem foi gerada.'); return; }
+   window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(textoMensagem), '_blank');
+  })
+  .withFailureHandler(function(erro) {
+   exibirAvisoApp('Atenção', erro.message || erro);
+  })
+  .obterTextoWhatsAppTemaDoMes(valorMes);
+}
+
+function salvarRealizacaoNaAbaTemasTela(numeroTema, dataRealizacao) {
+ if (!numeroTema) {
+  exibirAvisoApp('Atenção', 'Este registro não possui um número de tema definido para registrar.');
+  return;
+ }
+ var dataBR = formatarDataBR(dataRealizacao);
+ exibirConfirmacaoApp(
+  'Registrar Realização',
+  'Deseja salvar a data (' + dataBR + ') do Tema nº ' + numeroTema + ' na aba Temas?',
+  function() {
+   google.script.run
+    .withSuccessHandler(function(res) {
+     exibirAvisoApp('Sucesso', (res && res.mensagem) ? res.mensagem : 'Data registrada com sucesso!');
+    })
+    .withFailureHandler(function(erro) {
+     exibirAvisoApp('Erro', 'Erro ao salvar: ' + (erro.message || erro));
+    })
+    .salvarDataRealizacaoNaAbaTemas({ numero: numeroTema, data: dataRealizacao });
+  }
+ );
+}
+
+// ==========================================
+// ORADORES LOCAIS
+// ==========================================
+
+function carregarTemasLocaisTela() {
+ var valorMes = document.getElementById('selectMesTemasLocais').value;
+ var container = document.getElementById('containerOradoresLocais');
+ var selectOrador = document.getElementById('selectOradorLocalIndividual');
+ var painelArranjo = document.getElementById('painelArranjoMes');
+ var painelAdicionarMes = document.getElementById('painelAdicionarOradoresLocaisMes');
+
+ if (!valorMes) {
+  painelArranjo.style.display = 'none';
+  if (painelAdicionarMes) painelAdicionarMes.style.display = 'none';
+ }
+
+ selectOrador.innerHTML = '<option value="">Carregando oradores...</option>';
+
+ google.script.run
+  .withSuccessHandler(function(dados) {
+   var arranjo = dados.arranjo || {};
+   document.getElementById('lblCongregacaoArranjo').textContent = arranjo.congregacao || 'Não definida';
+   document.getElementById('lblEnderecoArranjo').textContent = arranjo.endereco || 'Endereço não informado';
+   document.getElementById('lblDiaHorarioArranjo').textContent = arranjo.diaReuniao || 'Não informado';
+   var linkMapa = document.getElementById('linkLocalizacaoArranjo');
+   linkMapa.dataset.url = arranjo.localizacao || '';
+   linkMapa.href = linkMapa.dataset.url || '#';
+   linkMapa.textContent = linkMapa.dataset.url ? 'Abrir mapa' : 'Não informado';
+
+   painelArranjo.style.display = valorMes ? 'block' : 'none';
+   if (painelAdicionarMes) {
+    painelAdicionarMes.style.display = valorMes ? 'block' : 'none';
+    if (valorMes && !slotsLocaisMontados) {
+     montarSlotsOradoresLocaisMes();
+     slotsLocaisMontados = true;
+    }
+   }
+
+   listaOradoresLocaisCache = dados.oradores || [];
+   listaTemasLocaisDisponiveisCache = dados.temasDisponiveis || [];
+   catalogoTemasLocaisCarregado = true;
+   renderizarSelecaoOradoresLocais(listaOradoresLocaisCache);
+   if (container.style.display !== 'none') renderizarOradoresCadastrados();
+  })
+  .withFailureHandler(function() {
+   selectOrador.innerHTML = '<option value="">Erro ao carregar oradores</option>';
+  })
+  .consultarTemasLocaisTelaBackend(valorMes);
+}
+
+function montarSlotsOradoresLocaisMes() {
+ var container = document.getElementById('containerSlotsOradoresLocaisMes');
+ if (!container) return;
+ var html = '';
+ for (var i = 0; i < 5; i++) {
+  html += '<div style="background:#f8fafc; border:1px solid var(--border); border-radius:6px; padding:8px; margin-bottom:6px;">' +
+   '<div style="font-weight:600; color:var(--primary); margin-bottom:4px; font-size:12px;">Orador ' + (i + 1) + '</div>' +
+   '<div class="form-grid">' +
+   '<div class="form-campo"><label>Data</label><input type="date" id="slotData_' + i + '"></div>' +
+   '<div class="form-campo"><label>Nome do Orador</label><input type="text" id="slotNome_' + i + '" placeholder="Nome"></div>' +
+   '<div class="form-campo"><label>Nº do Tema</label><input type="text" id="slotNumero_' + i + '" placeholder="Nº" oninput="conferirTemaSlot(' + i + ')"></div>' +
+   '<div class="form-campo"><label>Tema (Conferência)</label><input type="text" id="slotTema_' + i + '" placeholder="Título automático" readonly style="background:#f1f5f9;"></div>' +
+   '</div></div>';
+ }
+ container.innerHTML = html;
+}
+
+function limparSlotsOradoresLocaisMes() {
+ for (var i = 0; i < 5; i++) {
+  var d = document.getElementById('slotData_' + i);
+  var n = document.getElementById('slotNome_' + i);
+  var num = document.getElementById('slotNumero_' + i);
+  var t = document.getElementById('slotTema_' + i);
+  if (d) d.value = '';
+  if (n) n.value = '';
+  if (num) num.value = '';
+  if (t) t.value = '';
+ }
+}
+
+function conferirTemaSlot(i) {
+ var num = document.getElementById('slotNumero_' + i).value.trim();
+ var campoTema = document.getElementById('slotTema_' + i);
+ if (!num) { campoTema.value = ''; return; }
+ google.script.run
+  .withSuccessHandler(function(res) {
+   campoTema.value = res.encontrado ? res.tema : 'Tema não encontrado';
+  })
+  .buscarTemaPorNumero(num);
+}
+
+function salvarListaOradoresLocaisMes() {
+ var valorMes = document.getElementById('selectMesTemasLocais').value;
+ if (!valorMes) { exibirAvisoApp('Atenção', 'Selecione um mês válido.'); return; }
+
+ var itens = [];
+ for (var i = 0; i < 5; i++) {
+  var data = document.getElementById('slotData_' + i).value;
+  var nome = document.getElementById('slotNome_' + i).value.trim();
+  var numero = document.getElementById('slotNumero_' + i).value.trim();
+  var tema = document.getElementById('slotTema_' + i).value.trim();
+  if (data || nome || numero) {
+   if (!data || !nome || !numero) {
+    exibirAvisoApp('Atenção', 'Preencha Data, Nome e Número do Tema no bloco ' + (i + 1) + '.');
+    return;
+   }
+   itens.push({ data: data, nome: nome, numero: numero, tema: tema });
+  }
+ }
+ if (!itens.length) { exibirAvisoApp('Atenção', 'Preencha pelo menos um orador.'); return; }
+
+ google.script.run
+  .withSuccessHandler(function() {
+   limparSlotsOradoresLocaisMes();
+   exibirAvisoApp('Sucesso', 'Lista de oradores locais salva com sucesso!');
+   carregarTemasLocaisTela();
+  })
+  .withFailureHandler(function(erro) {
+   exibirAvisoApp('Erro', 'Erro ao salvar: ' + (erro.message || erro));
+  })
+  .salvarListaOradoresLocaisCompletos({ itens: itens });
+}
+
+function renderizarSelecaoOradoresLocais(oradores) {
+ var select = document.getElementById('selectOradorLocalIndividual');
+ select.innerHTML = '<option value="">Selecione o orador</option>';
+ (oradores || []).forEach(function(orador, indice) {
+  var option = document.createElement('option');
+  option.value = indice;
+  option.textContent = orador.nome;
+  select.appendChild(option);
+ });
+}
+
+function selecionarOradorLocalIndividual() {
+ var select = document.getElementById('selectOradorLocalIndividual');
+ var selectTema = document.getElementById('selectTemaLocalIndividual');
+ var tema = document.getElementById('titTemaLocalIndividual');
+ selectTema.innerHTML = '<option value="">Selecione o número do discurso</option>';
+ selectTema.disabled = true;
+ tema.value = '';
+ if (!select.value) return;
+ var selecionado = listaOradoresLocaisCache[Number(select.value)];
+ if (!selecionado || !selecionado.temas) return;
+ selecionado.temas.forEach(function(item, indice) {
+  var option = document.createElement('option');
+  option.value = indice;
+  option.textContent = item.numero ? 'Nº ' + item.numero : 'Sem número cadastrado';
+  selectTema.appendChild(option);
+ });
+ selectTema.disabled = selecionado.temas.length === 0;
+}
+
+function selecionarTemaLocalIndividual() {
+ var idxOrador = document.getElementById('selectOradorLocalIndividual').value;
+ var idxTema = document.getElementById('selectTemaLocalIndividual').value;
+ var campoTema = document.getElementById('titTemaLocalIndividual');
+ if (idxOrador === '' || idxTema === '') { campoTema.value = ''; return; }
+ var item = listaOradoresLocaisCache[Number(idxOrador)].temas[Number(idxTema)];
+ campoTema.value = item ? item.tema || '' : '';
+}
+
+function alternarOradoresCadastrados() {
+ var container = document.getElementById('containerOradoresLocais');
+ var botao = document.getElementById('btnToggleOradoresLocais');
+ var mostrar = container.style.display === 'none';
+ container.style.display = mostrar ? 'block' : 'none';
+ if (botao) botao.textContent = mostrar ? '👥 Ocultar cadastrados' : '👥 Gerenciar cadastrados';
+ if (mostrar) renderizarOradoresCadastrados();
+}
+
+function renderizarOradoresCadastrados() {
+ var container = document.getElementById('containerOradoresLocais');
+ if (!listaOradoresLocaisCache.length) {
+  container.innerHTML = '<div class="card mensagem">Nenhum orador local cadastrado.</div>';
+  return;
+ }
+ var html = '<div class="card troca-congregacao"><h3 style="margin-top:0;color:var(--primary); font-size:14px;">Oradores cadastrados</h3>';
+ listaOradoresLocaisCache.forEach(function(orador) {
+  html += '<div class="troca-orador" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+   '<div><strong>🎤 ' + escapar(orador.nome) + '</strong>' +
+   (orador.telefone ? '<div style="color:var(--text-muted);font-size:11px;">' + escapar(orador.telefone) + '</div>' : '') +
+   (orador.observacao ? '<div style="color:var(--text-muted);font-size:11px;">' + escapar(orador.observacao) + '</div>' : '') + '</div>' +
+   '<div class="troca-acoes" style="margin-top:0;">' +
+   '<button class="btn-secundario" style="padding:4px 8px; font-size:11px;" onclick="abrirFormularioOradorLocal(' + orador.linha + ')">✏️ Editar</button>' +
+   '<button class="btn-perigo" style="padding:4px 8px; font-size:11px;" onclick="excluirOradorLocalTela(' + orador.linha + ')">🗑️</button>' +
+   '</div></div>';
+ });
+ container.innerHTML = html + '</div>';
+}
+
+function enviarOradorLocalWhatsApp() {
+ var selectMes = document.getElementById('selectMesTemasLocais');
+ var select = document.getElementById('selectOradorLocalIndividual');
+ if (!selectMes.value) { exibirAvisoApp('Atenção', 'Selecione o mês antes de enviar.'); return; }
+ if (!select.value) { exibirAvisoApp('Atenção', 'Escolha um orador local.'); return; }
+ var orador = listaOradoresLocaisCache[Number(select.value)];
+ var selectTema = document.getElementById('selectTemaLocalIndividual');
+ if (!selectTema.value) { exibirAvisoApp('Atenção', 'Escolha o número do discurso.'); return; }
+ var itemTema = orador.temas[Number(selectTema.value)];
+ var tema = document.getElementById('titTemaLocalIndividual').value.trim();
+ var congregacao = document.getElementById('lblCongregacaoArranjo').textContent;
+ var endereco = document.getElementById('lblEnderecoArranjo').textContent;
+ if (!tema || !congregacao || congregacao === 'Não definida') {
+  exibirAvisoApp('Atenção', 'Não há uma congregação programada para este mês.');
+  return;
+ }
+ var localizacao = document.getElementById('linkLocalizacaoArranjo').dataset.url || '';
+ var mensagem = 'Olá! Segue a sua próxima designação de discurso público:\n\n' +
+  'Tema: ' + (itemTema.numero ? 'Nº ' + itemTema.numero + ' — ' : '') + tema + '\n\n' +
+  'Congregação: ' + congregacao + '\n' +
+  'Endereço: ' + endereco + '\n\n' +
+  'Link do google: ' + (localizacao || 'Não informado') + '\n\n' +
+  'Atenciosamente, Arranjo de Oradores Congr. Vila Emil.';
+ window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(mensagem.trim()), '_blank');
+}
+
+function abrirEscolhaOradoresWhatsApp() {
+ var lista = document.getElementById('listaEscolhaOradores');
+ lista.innerHTML = '<div class="loading">Buscando os cadastros na planilha...</div>';
+ document.getElementById('modalEscolherOradores').style.display = 'flex';
+ google.script.run
+  .withSuccessHandler(function(dados) {
+   var selectAtual = document.getElementById('selectOradorLocalIndividual');
+   var linhaSelecionada = selectAtual.value && listaOradoresLocaisCache[Number(selectAtual.value)]
+    ? listaOradoresLocaisCache[Number(selectAtual.value)].linha : null;
+   listaOradoresLocaisCache = dados.oradores || [];
+   listaTemasLocaisDisponiveisCache = dados.temasDisponiveis || listaTemasLocaisDisponiveisCache;
+   catalogoTemasLocaisCarregado = true;
+   renderizarSelecaoOradoresLocais(listaOradoresLocaisCache);
+   if (linhaSelecionada) {
+    var novoIndice = listaOradoresLocaisCache.findIndex(function(o) { return Number(o.linha) === Number(linhaSelecionada); });
+    if (novoIndice >= 0) {
+     selectAtual.value = String(novoIndice);
+     selecionarOradorLocalIndividual();
+    }
+   }
+   if (!listaOradoresLocaisCache.length) {
+    lista.innerHTML = '<div class="mensagem">Nenhum orador local cadastrado na aba Temas Locais.</div>';
+    return;
+   }
+   var html = '';
+   listaOradoresLocaisCache.forEach(function(orador, idx) {
+    var id = 'checkEscolherOrador_' + idx;
+    var numeros = Array.from(new Set((orador.temas || []).map(function(item) { return String(item.numero || '').trim(); }).filter(Boolean)));
+    var textoTemas = numeros.length ? numeros.map(escapar).join(', ') : 'Nenhum número de tema cadastrado';
+    html += '<div class="troca-tema-item">' +
+     '<input type="checkbox" id="' + id + '" value="' + idx + '">' +
+     '<div class="troca-tema-info"><label class="troca-tema-nome" for="' + id + '">' + escapar(orador.nome) + '</label>' +
+     '<div style="font-size:11px;"><strong>Temas:</strong> ' + textoTemas + '</div></div></div>';
+   });
+   lista.innerHTML = html;
+   if (document.getElementById('containerOradoresLocais').style.display !== 'none') renderizarOradoresCadastrados();
+  })
+  .withFailureHandler(function(erro) {
+   lista.innerHTML = '<div class="mensagem">Erro ao consultar a planilha.<br>' + escapar(erro.message || erro) + '</div>';
+  })
+  .consultarTemasLocaisTelaBackend('');
+}
+
+function fecharEscolhaOradores() {
+ document.getElementById('modalEscolherOradores').style.display = 'none';
+}
+
+function enviarOradoresEscolhidosWhatsApp() {
+ var indices = Array.from(document.querySelectorAll('#listaEscolhaOradores input[type="checkbox"]:checked'))
+  .map(function(cb) { return Number(cb.value); });
+ if (!indices.length) { exibirAvisoApp('Atenção', 'Marque pelo menos um orador.'); return; }
+
+ var selecionados = indices.map(function(idx) { return listaOradoresLocaisCache[idx]; }).filter(Boolean);
+ var mensagem = 'Olá! Segue a lista de oradores e temas da congregação Vila Emil para nosso próximo arranjo:\n\n' +
+  selecionados.map(function(orador) {
+   var numeros = Array.from(new Set((orador.temas || []).map(function(item) { return String(item.numero || '').trim(); }).filter(Boolean)));
+   return orador.nome + '\nTemas: ' + (numeros.length ? numeros.join(', ') : 'Nenhum número de tema cadastrado');
+  }).join('\n\n');
+ var popup = window.open('about:blank', '_blank');
+ if (!popup) { exibirAvisoApp('Atenção', 'Permita a abertura de janelas para continuar para o WhatsApp.'); return; }
+ fecharEscolhaOradores();
+ popup.location = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(mensagem);
+}
+
+function abrirFormularioOradorLocal(linha) {
+ if (!catalogoTemasLocaisCarregado) {
+  google.script.run
+   .withSuccessHandler(function(dados) {
+    listaTemasLocaisDisponiveisCache = dados.temasDisponiveis || [];
+    listaOradoresLocaisCache = dados.oradores || listaOradoresLocaisCache;
+    catalogoTemasLocaisCarregado = true;
+    abrirFormularioOradorLocal(linha);
+   })
+   .withFailureHandler(function(erro) {
+    exibirAvisoApp('Erro', 'Não foi possível carregar os temas: ' + (erro.message || erro));
+   })
+   .consultarTemasLocaisTelaBackend(document.getElementById('selectMesTemasLocais').value);
+  return;
+ }
+ var item = linha ? listaOradoresLocaisCache.find(function(o) { return Number(o.linha) === Number(linha); }) : null;
+ document.getElementById('oradorLocalLinha').value = item ? item.linha : '';
+ document.getElementById('tituloFormularioOradorLocal').textContent = item ? 'Editar orador local' : 'Cadastrar orador local';
+ document.getElementById('oradorLocalNome').value = item ? item.nome : '';
+ var atuais = document.getElementById('temasAtuaisOradorLocal');
+ atuais.innerHTML = item && item.temas && item.temas.length
+  ? item.temas.map(function(tema) { return '<span class="chip">Nº ' + escapar(tema.numero || '—') + ': ' + escapar(tema.tema || 'Tema sem título') + '</span>'; }).join(' ')
+  : 'Nenhum tema cadastrado.';
+ var seletor = document.getElementById('temasNovosOradorLocal');
+ seletor.innerHTML = '';
+ var numerosAtuais = new Set(((item && item.temas) || []).map(function(tema) { return String(tema.numero || '').trim().toLowerCase(); }));
+ listaTemasLocaisDisponiveisCache.forEach(function(tema) {
+  if (numerosAtuais.has(String(tema.numero || '').trim().toLowerCase())) return;
+  var option = document.createElement('option');
+  option.value = tema.numero;
+  option.textContent = 'Nº ' + tema.numero + ' — ' + tema.tema;
+  seletor.appendChild(option);
+ });
+ if (!listaTemasLocaisDisponiveisCache.length) {
+  var option = document.createElement('option');
+  option.value = '';
+  option.textContent = 'Nenhum tema disponível na aba Temas';
+  option.disabled = true;
+  seletor.appendChild(option);
+ }
+ var form = document.getElementById('formularioOradorLocal');
+ form.style.display = 'block';
+ form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function fecharFormularioOradorLocal() {
+ document.getElementById('formularioOradorLocal').style.display = 'none';
+}
+
+function salvarOradorLocalTela() {
+ var temasSelecionados = Array.from(document.getElementById('temasNovosOradorLocal').selectedOptions)
+  .filter(function(option) { return option.value; })
+  .map(function(option) { return option.value; });
+ var dados = {
+  linha: document.getElementById('oradorLocalLinha').value,
+  nome: document.getElementById('oradorLocalNome').value.trim(),
+  temas: temasSelecionados
+ };
+ if (!dados.nome) { exibirAvisoApp('Atenção', 'Informe o nome do orador local.'); return; }
+ if (!dados.linha && !dados.temas.length) { exibirAvisoApp('Atenção', 'Selecione pelo menos um tema para cadastrar o orador.'); return; }
+
+ google.script.run
+  .withSuccessHandler(function() {
+   fecharFormularioOradorLocal();
+   carregarTemasLocaisTela();
+   exibirAvisoApp('Sucesso', 'Cadastro do orador local salvo.');
+  })
+  .withFailureHandler(function(erro) {
+   exibirAvisoApp('Erro', 'Não foi possível salvar o cadastro: ' + (erro.message || erro));
+  })
+  .salvarOradorLocal(dados);
+}
+
+function excluirOradorLocalTela(linha) {
+ var item = listaOradoresLocaisCache.find(function(o) { return Number(o.linha) === Number(linha); });
+ exibirConfirmacaoApp('Excluir orador local', 'Deseja excluir o cadastro de ' + (item ? item.nome : 'este orador') + '?', function() {
+  google.script.run
+   .withSuccessHandler(function() {
+    carregarTemasLocaisTela();
+    exibirAvisoApp('Sucesso', 'Cadastro do orador local excluído.');
+   })
+   .withFailureHandler(function(erro) {
+    exibirAvisoApp('Erro', 'Não foi possível excluir o cadastro: ' + (erro.message || erro));
+   })
+   .excluirOradorLocal(linha);
+ });
+}
+</script>
+</body>
+</html>
