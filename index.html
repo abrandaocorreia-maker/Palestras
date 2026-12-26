@@ -362,6 +362,36 @@ input, select, textarea {
    </div>
   </div>
 
+<div class="card" id="cardCoordenacaoWhatsApp">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;" onclick="alternarCardCoordenacaoWhatsApp();">
+    <div>
+      <strong style="color:var(--primary);font-size:14px;">Selecionar temas p/ WhatsApp</strong>
+      <div style="font-size:11px;color:var(--text-muted);">Digite os números para montar a lista da coordenação</div>
+    </div>
+    <span id="setaCoordenacaoWhatsApp" style="color:var(--text-muted);font-size:16px;">▾</span>
+  </div>
+
+  <div id="corpoCoordenacaoWhatsApp" style="display:none;margin-top:10px;">
+    <div class="form-campo">
+      <label for="inputNumerosCoordenacao">Números dos temas (vírgula, espaço ou linha)</label>
+      <textarea id="inputNumerosCoordenacao" rows="2" placeholder="Ex.: 14, 52, 108" oninput="atualizarListaCoordenacaoWhatsApp();"></textarea>
+    </div>
+
+    <div id="chipsCoordenacaoWhatsApp" style="margin-top:8px;"></div>
+
+    <div class="form-campo" style="margin-top:8px;">
+      <label for="previewCoordenacaoWhatsApp">Mensagem pronta</label>
+      <textarea id="previewCoordenacaoWhatsApp" rows="4" readonly></textarea>
+    </div>
+
+    <div class="acoes-formulario" style="justify-content:flex-start;margin-top:8px;">
+      <button type="button" class="btn-whatsapp" onclick="enviarCoordenacaoWhatsApp();">WhatsApp</button>
+      <button type="button" class="btn-secundario" onclick="copiarCoordenacaoWhatsApp();">Copiar</button>
+      <button type="button" class="btn-link" onclick="limparCoordenacaoWhatsApp();">Limpar</button>
+    </div>
+  </div>
+</div>
+
   <div id="formularioTema" class="card" style="display:none;">
    <h3 class="form-titulo" id="tituloFormTema">Adicionar Tema</h3>
    <input type="hidden" id="temaLinha">
@@ -1913,6 +1943,109 @@ function excluirOradorLocalTela(linha) {
     });
   }
  </script>
+
+<script>
+// ==========================================
+// FERRAMENTA RÁPIDA: LISTA DE TEMAS P/ WHATSAPP
+// ==========================================
+function alternarCardCoordenacaoWhatsApp() {
+  var corpo = document.getElementById("corpoCoordenacaoWhatsApp");
+  var seta = document.getElementById("setaCoordenacaoWhatsApp");
+  if (!corpo) return;
+  var abrir = corpo.style.display === "none";
+  corpo.style.display = abrir ? "block" : "none";
+  if (seta) seta.textContent = abrir ? "▴" : "▾";
+  if (abrir) atualizarListaCoordenacaoWhatsApp();
+}
+
+function obterMapaTemasCoordenacao_() {
+  var mapa = {};
+  var fontes = [
+    window.cacheTemas,
+    window.temasCache,
+    window.todosTemas,
+    window.listaTemas
+  ];
+  for (var f = 0; f < fontes.length; f++) {
+    var lista = fontes[f];
+    if (!Array.isArray(lista)) continue;
+    for (var i = 0; i < lista.length; i++) {
+      var item = lista[i];
+      if (!item) continue;
+      var num = String(item.numero || "").trim();
+      var titulo = String(item.tema || item.titulo || "").trim();
+      if (num && !mapa[num]) mapa[num] = titulo;
+    }
+  }
+  return mapa;
+}
+
+function atualizarListaCoordenacaoWhatsApp() {
+  var input = document.getElementById("inputNumerosCoordenacao");
+  var chipsEl = document.getElementById("chipsCoordenacaoWhatsApp");
+  var previewEl = document.getElementById("previewCoordenacaoWhatsApp");
+  if (!input || !chipsEl || !previewEl) return;
+
+  var bruto = input.value || "";
+  var partes = bruto.split(/[^0-9]+/).filter(Boolean);
+  var vistos = {};
+  var numeros = [];
+  for (var i = 0; i < partes.length; i++) {
+    var n = String(Number(partes[i]));
+    if (!vistos[n]) {
+      vistos[n] = true;
+      numeros.push(n);
+    }
+  }
+
+  var mapa = obterMapaTemasCoordenacao_();
+  var linhasMsg = [];
+  var chipsHtml = [];
+
+  for (var j = 0; j < numeros.length; j++) {
+    var num = numeros[j];
+    var titulo = mapa[num];
+    if (titulo) {
+      chipsHtml.push('<span class="chip">' + num + ' — ' + titulo + '</span>');
+      linhasMsg.push('• ' + num + ' — ' + titulo);
+    } else {
+      chipsHtml.push('<span class="chip" style="opacity:0.7;">' + num + ' (não encontrado)</span>');
+      linhasMsg.push('• ' + num + ' — Tema não encontrado');
+    }
+  }
+
+  chipsEl.innerHTML = chipsHtml.join(" ");
+  if (!numeros.length) {
+    previewEl.value = "";
+    return;
+  }
+  previewEl.value = "Temas sugeridos para análise:\n" + linhasMsg.join("\n");
+}
+
+function copiarCoordenacaoWhatsApp() {
+  var previewEl = document.getElementById("previewCoordenacaoWhatsApp");
+  if (!previewEl || !previewEl.value.trim()) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(previewEl.value).catch(function() {});
+  }
+}
+
+function enviarCoordenacaoWhatsApp() {
+  var previewEl = document.getElementById("previewCoordenacaoWhatsApp");
+  if (!previewEl || !previewEl.value.trim()) return;
+  var url = "https://wa.me/?text=" + encodeURIComponent(previewEl.value.trim());
+  window.open(url, "_blank", "noopener");
+}
+
+function limparCoordenacaoWhatsApp() {
+  var input = document.getElementById("inputNumerosCoordenacao");
+  var chipsEl = document.getElementById("chipsCoordenacaoWhatsApp");
+  var previewEl = document.getElementById("previewCoordenacaoWhatsApp");
+  if (input) input.value = "";
+  if (chipsEl) chipsEl.innerHTML = "";
+  if (previewEl) previewEl.value = "";
+}
+</script>
  
 </body>
 </html>
